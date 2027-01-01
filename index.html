@@ -19,7 +19,7 @@ button{padding:12px;border-radius:50%;border:none}
 <input id="txt" placeholder="Andika hapa...">
 <button onclick="send()">➤</button>
 <script>
-const KEY =gsk_PoGqLtj7aLTfnZ4VWgGbWGdyb3FYi9twz8TkxGQyg7xbizdDqrKf_YA hapa 
+const KEY = "gsk_PoGqLtj7aLTfnZ4VWgGbWGdyb3FYi9twz8TkxGQyg7xbizdDqrKf_YA hapa 
 
 async function send(){
   let t = document.getElementById("txt");
@@ -37,7 +37,7 @@ async function send(){
         "Authorization":"Bearer " + KEY
       },
       body:JSON.stringify({
-        model:"llama-3.3-70b-versatile",
+        model:"openai/gpt-oss-20b",
         messages:[
           {role:"system",content:"Wewe ni Brain AI, unajibu kwa Kiswahili cha mtaa wa Kenya, fupi na rafiki."},
           {role:"user",content:q}
