@@ -1,0 +1,17 @@
+{
+  "name": "Brain AI",
+  "short_name": "Brain AI",
+  "start_url": "/brain-ai/",
+  "scope": "/brain-ai/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "IMG-20270101-WA0015.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
