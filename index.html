@@ -1,1 +1,57 @@
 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
+Copy hii yote:
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain AI</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+#chat{height:70vh;overflow-y:auto}
+.msg{background:#222;padding:10px;margin:8px 0;border-radius:10px}
+.me{background:#075e54;text-align:right}
+input{width:80%;padding:12px;border-radius:20px;border:none}
+button{padding:12px;border-radius:50%;border:none}
+</style>
+</head>
+<body>
+<h2>🧠 Brain AI</h2>
+<div id="chat"></div>
+<input id="txt" placeholder="Andika hapa...">
+<button onclick="send()">➤</button>
+<script>
+const KEY = "WEKA_KEY_YAKO_HAPA";
+async function send(){
+  let t = document.getElementById("txt");
+  let q = t.value.trim();
+  if(!q) return;
+  let chat = document.getElementById("chat");
+  chat.innerHTML += `<div class="msg me">${q}</div>`;
+  t.value = "";
+  chat.innerHTML += `<div class="msg" id="load">Inafikiria...</div>`;
+  try{
+    let r = await fetch("https://api.groq.com/openai/v1/chat/completions",{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer " + KEY
+      },
+      body:JSON.stringify({
+        model:"llama-3.3-70b-versatile",
+        messages:[
+          {role:"system",content:"Wewe ni Brain AI, unajibu kwa Kiswahili cha mtaa wa Kenya, fupi na rafiki."},
+          {role:"user",content:q}
+        ]
+      })
+    });
+    let d = await r.json();
+    document.getElementById("load").innerText = d.choices[0].message.content;
+  }catch(e){
+    document.getElementById("load").innerText = "Kuna error, jaribu tena";
+  }
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
+Paste kwenye http://index.html, kisha Commit. 
