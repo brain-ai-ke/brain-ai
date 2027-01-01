@@ -1,16 +1,38 @@
-
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brain AI</title>
 <style>
-body{font-family:Arial;text-align:center;padding:50px;background:#111;color:white}
-h1{color:#00ff88}
+body{font-family:Arial;background:#111;color:white;margin:0;padding:20px}
+h1{color:#00ff88;text-align:center}
+#chat{height:55vh;overflow:auto}
+.msg{background:#222;padding:10px;margin:8px 0;border-radius:10px}
+.me{background:#00aa55;text-align:right}
+.row{display:flex;gap:5px}
+input{flex:1;padding:12px;border-radius:10px;border:0;font-size:16px}
+button{padding:12px;border-radius:10px;border:0;background:#00ff88;font-size:18px}
 </style>
 </head>
 <body>
 <h1>🧠 Brain AI</h1>
-
+<div id="chat"><div class="msg">Karibu! Niandikie kitu 😊</div></div>
+<div class="row">
+<button onclick="emoji()">😊</button>
+<input id="box" placeholder="Andika hapa...">
+<button onclick="send()">➤</button>
+</div>
+<script>
+function emoji(){box.value+='😊';box.focus()}
+function send(){
+if(!box.value)return;
+chat.innerHTML+='<div class="msg me">'+box.value+'</div>';
+let q=box.value.toLowerCase();box.value='';
+let r='Nimekuelewa 😄';
+if(q.includes('habari')||q.includes('rada'))r='Rada mkuu! 👋 Uko aje?';
+if(q.includes('jina'))r='Mimi ni Brain AI 🧠';
+setTimeout(()=>{chat.innerHTML+='<div class="msg">'+r+'</div>'},500);
+}
+</script>
 </body>
 </html>
